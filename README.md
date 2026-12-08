@@ -13,10 +13,10 @@ Ejercicios de mantenimiento operativo para AWS y servidores on-premises, organiz
 
 | Tarea | Qué hace | Cómo se ejecuta |
 | --- | --- | --- |
-| Limpieza de snapshots en AWS | Busca los snapshots de EC2 propios de la cuenta que superan la retención configurada. Por defecto solo los lista (`dry_run: true`) y se detiene si la cuenta no está en `allowed_account_ids`; si esa lista está vacía, omite la comprobación con una advertencia. | `make run-aws` |
-| Verificación de salud HTTP | Consulta una lista de URL y registra cuáles responden y cuáles no. | `make run-monitor` |
+| Limpieza de snapshots en AWS | Busca los snapshots de EC2 propios de la cuenta que superan la retención configurada. Por defecto solo los lista (`dry_run: true`). Se detiene si la cuenta no está en `allowed_account_ids` o si esa lista está vacía. | `make run-aws` |
+| Verificación de salud HTTP | Consulta una lista de URL y registra cuáles responden y cuáles no. Termina con código 1 si alguna no respondió `200`. | `make run-monitor` |
 
-Ambas tareas leen su configuración de [`config/rules.yaml`](config/rules.yaml) y escriben logs con un formato uniforme: fecha, nivel, módulo y mensaje. No hay módulo de Azure.
+Ambas tareas leen su configuración de [`config/rules.yaml`](config/rules.yaml), sin importar desde qué carpeta se ejecuten, terminan con código 1 si algo falló y escriben logs con un formato uniforme: fecha, nivel, módulo y mensaje. No hay módulo de Azure.
 
 ## Estructura
 

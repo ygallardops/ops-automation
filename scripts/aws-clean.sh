@@ -28,7 +28,10 @@ fi
 # 4. Ejecucion
 echo "[WRAPPER] Activating environment and starting AWS Cleanup..."
 
-# Usamos una sub-shell explicita para activar el venv
+# Usamos una sub-shell explicita para activar el venv.
+# Va dentro de un if para que set -e no corte el script si falla:
+# asi se llega a imprimir el resultado.
+EXIT_CODE=0
 (
     # Detectar SO para la activacion correcta (Windows/Linux)
     if [ -f "$VENV_PATH/Scripts/activate" ]; then
@@ -42,10 +45,7 @@ echo "[WRAPPER] Activating environment and starting AWS Cleanup..."
 
     # Ejecutar script Python
     python "$PYTHON_SCRIPT"
-)
-
-# Capturar el codigo de salida de la sub-shell
-EXIT_CODE=$?
+) || EXIT_CODE=$?
 
 if [ $EXIT_CODE -eq 0 ]; then
     echo "[WRAPPER] Execution completed successfully."

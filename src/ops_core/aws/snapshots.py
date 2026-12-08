@@ -12,10 +12,12 @@ def verify_account(allowed_ids: list):
     Lanza una excepción si la cuenta actual no está en la lista blanca.
     """
     if not allowed_ids:
-        logger.warning(
-            "No allowed_account_ids defined in config. Skipping safety check."
+        error_msg = (
+            "SAFETY STOP: No allowed_account_ids defined in config. "
+            "Add the AWS account ID where this may run. Aborting."
         )
-        return
+        logger.critical(error_msg)
+        raise PermissionError(error_msg)
 
     sts = boto3.client("sts")
     current_account = sts.get_caller_identity()["Account"]
@@ -31,7 +33,13 @@ def verify_account(allowed_ids: list):
     logger.info(f"Identity verified: Running on account {current_account}")
 
 
-def cleanup_snapshots(config: dict):
+def cleanup_snapshots(config: dict) -> bool:
+    """
+    Lista o borra los snapshots propios mas antiguos que la retencion.
+
+    Returns:
+        bool: True si no hubo errores en ninguna region ni al borrar.
+    """
     aws_config = config.get("aws", {}).get("snapshots", {})
 
     # 1. Configurar variables
@@ -51,6 +59,7 @@ def cleanup_snapshots(config: dict):
     )
 
     cutoff_date = datetime.now(timezone.utc) - timedelta(days=retention_days)
+    ok = True
 
     for region in regions:
         logger.info(f"Checking region: {region}")
@@ -86,6 +95,7 @@ def cleanup_snapshots(config: dict):
                                 )
                             else:
                                 logger.error(f"Failed to delete {snap_id}: {e}")
+                                ok = False
                 else:
                     logger.debug(
                         f"Snapshot {snap_id} is recent ({snap_date}). Keeping."
@@ -93,3 +103,6 @@ def cleanup_snapshots(config: dict):
 
         except Exception as e:
             logger.error(f"Error processing region {region}: {e}")
+            ok = False
+
+    return ok

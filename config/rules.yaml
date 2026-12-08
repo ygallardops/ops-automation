@@ -4,7 +4,8 @@ aws:
     dry_run: true
     regions:
       - us-east-1
-    # ¡NUEVO! Solo permite correr en estas cuentas (Colocar ID de AWS real )
+    # Cuentas donde se permite ejecutar. Si la cuenta actual no esta aqui,
+    # o la lista esta vacia, el script se detiene. Reemplaza el ejemplo por tu ID real.
     allowed_account_ids:
       - "123456789012"
 

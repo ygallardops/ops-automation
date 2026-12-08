@@ -14,9 +14,7 @@ plugins:
           paths: [src]  # Te dice a MkDocs donde buscar tu codigo
 
 nav:
-  - Home: index.md
-  - User Guide:
-      - Configuration: index.md # Si decides expandir el README
+  - Inicio: index.md
   - Technical Reference:
       - Core Logging: reference/logging.md
       - AWS Module: reference/aws.md

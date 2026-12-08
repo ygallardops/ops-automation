@@ -45,9 +45,12 @@ def check_endpoint(name: str, url: str, timeout: int = 5) -> bool:
         return False
 
 
-def run_checks(config: dict):
+def run_checks(config: dict) -> bool:
     """
     Ejecuta la suite de health checks basada en la configuracion.
+
+    Returns:
+        bool: True solo si todos los servicios respondieron 200 OK.
     """
     monitor_config = config.get("monitor", {}).get("health_checks", {})
     targets = monitor_config.get("targets", [])
@@ -55,7 +58,7 @@ def run_checks(config: dict):
 
     if not targets:
         logger.warning("No targets defined in config under monitor.health_checks")
-        return
+        return True
 
     logger.info(f"Starting Health Checks for {len(targets)} services...")
 
@@ -74,3 +77,4 @@ def run_checks(config: dict):
     logger.info(
         f"Health Checks Completed. Success Rate: {success_count}/{len(targets)}"
     )
+    return success_count == len(targets)
