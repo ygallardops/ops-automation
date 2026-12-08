@@ -1,9 +1,9 @@
 # Automatización operativa en Python y Bash
 
 [![CI](https://github.com/ygallardops/ops-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/ygallardops/ops-automation/actions/workflows/ci.yml)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)](pyproject.toml)
-[![Estilo: black](https://img.shields.io/badge/estilo-black-000000.svg)](https://github.com/psf/black)
-[![Licencia MIT](https://img.shields.io/github/license/ygallardops/ops-automation)](LICENSE)
+[![Python 3.9+](.github/badges/python-3-9.svg)](pyproject.toml)
+[![Estilo: black](.github/badges/estilo-black.svg)](https://github.com/psf/black)
+[![Licencia MIT](.github/badges/licencia-mit.svg)](LICENSE)
 
 > **Laboratorio personal.** Son ejercicios de automatización operativa que escribo para practicar, no una herramienta mantenida ni un entregable profesional. Úsalo como referencia, no en producción.
 
