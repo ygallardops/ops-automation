@@ -69,6 +69,10 @@ make test
 
 El CI ejecuta black, flake8 y pytest en cada push y pull request.
 
+## Autor
+
+Yerson Gallardo. Más proyectos y casos de estudio en [yersongallardo.com](https://yersongallardo.com/).
+
 ## Licencia
 
 [MIT](LICENSE)
